@@ -30,8 +30,8 @@ OPENAI_API_KEY=REDACTED \
 "$RUVENV" -m benchmarks.locomo.run \
   --project-name locomo-vllm \
   --run-id full01 \
-  --answerer-model qwen3.8-27b-w8a16 \
-  --judge-model qwen3.8-27b-w8a16 \
+  --answerer-model qwen3.8-27b \
+  --judge-model qwen3.8-27b \
   --provider openai \
   --backend oss \
   --mem0-host http://127.0.0.1:8888 \
