@@ -1,0 +1,18 @@
+# 提交前自动检查：命中密钥/个人信息就拦下，不让入库
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+        name: gitleaks (standard secrets)
+  - repo: local
+    hooks:
+      - id: no-personal-leaks
+        name: no personal leaks (sk-vllm / email / internal IP / home path)
+        entry: >
+          grep -rnE
+          'sk-vllm-[A-Za-z0-9_-]+|xyifeng81@gmail\.com|1305476838@qq\.com|100\.112\.53\.47|10\.20\.33\.188|/Users/a1-6'
+          --exclude-dir=.git --exclude-dir=.venv --exclude-dir=venv --exclude-dir=node_modules --exclude-dir=__pycache__ --exclude-dir=dist --exclude-dir=build .
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
