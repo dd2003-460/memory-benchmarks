@@ -29,10 +29,10 @@ if [ ! -f "$ENV_FILE" ]; then
     echo "📝 创建 .env 文件: $ENV_FILE"
     cat > "$ENV_FILE" << 'EOF'
 # LoCoMo benchmark 配置
-VLLM_API_KEY=REDACTED
-VLLM_BASE_URL=http://REDACTED:8000/v1
-OPENAI_API_KEY=REDACTED
-OPENAI_BASE_URL=http://REDACTED:8000/v1
+VLLM_API_KEY=${VLLM_API_KEY:?请先 export VLLM_API_KEY}
+VLLM_BASE_URL=http://<YOUR_TAILSCALE_HOST>:8000/v1
+OPENAI_API_KEY=${VLLM_API_KEY:?请先 export VLLM_API_KEY}
+OPENAI_BASE_URL=http://<YOUR_TAILSCALE_HOST>:8000/v1
 EOF
 else
     echo "✅ .env 文件已存在: $ENV_FILE"

@@ -11,7 +11,7 @@ RUVENV=REDACTED/Desktop/workspace/tools/mem0-venv/bin/python
 if ! curl -sf http://127.0.0.1:8888/health >/dev/null 2>&1; then
   lsof -ti :8888 | xargs kill -9 2>/dev/null || true
   sleep 2
-  OPENAI_API_KEY=REDACTED \
+  OPENAI_API_KEY=${VLLM_API_KEY:?请先 export VLLM_API_KEY} \
   OPENAI_BASE_URL=http://localhost:8787/v1 \
   MEM0_CONFIG_PATH="$(pwd)/mem0-config-vllm-full.yaml" \
   "$PYVENV" -m uvicorn main:app --app-dir local-server --host 127.0.0.1 --port 8888 \
@@ -26,7 +26,7 @@ curl -sf http://127.0.0.1:8888/health && echo
 
 # 2) full run
 OPENAI_BASE_URL=http://localhost:8787/v1 \
-OPENAI_API_KEY=REDACTED \
+OPENAI_API_KEY=${VLLM_API_KEY:?请先 export VLLM_API_KEY} \
 "$RUVENV" -m benchmarks.locomo.run \
   --project-name locomo-vllm \
   --run-id full01 \
